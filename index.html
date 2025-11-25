@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Prototipo - Sistema de Recetas Médicas Digitales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sistema de Recetas Médicas Digitales</h1>
+      <small>Prototipo funcional para demostración (Médico · Paciente · Farmacia · Admin)</small>
+    </div>
+    <div class="tag">Versión prototipo · Uso académico</div>
+  </header>
+
+  <main>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="medico">Flujo Médico</button>
+      <button class="tab-btn" data-tab="paciente">Flujo Paciente</button>
+      <button class="tab-btn" data-tab="farmacia">Flujo Farmacia</button>
+      <button class="tab-btn" data-tab="admin">Panel Administrativo</button>
+    </div>
+
+    <!-- CONTENIDO MEDICO -->
+    <section id="tab-medico" class="tab-content">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="flow-tag">1. Inicio de sesión médico</div>
+            <h2>Autenticación</h2>
+            <p>El médico ingresa al sistema con sus credenciales para acceder a su panel de trabajo.</p>
+            <label>Correo institucional</label>
+            <input type="email" placeholder="medico@centrosalud.cl" />
+
+            <label>Contraseña</label>
+            <input type="password" placeholder="••••••••" />
+
+            <button class="btn" type="button">Iniciar sesión (demo)</button>
+            <p class="hint">En el sistema real, aquí se validan credenciales y se genera la sesión segura (token).</p>
+          </div>
+
+          <div class="card">
+            <div class="flow-tag">2. Emisión de receta digital</div>
+            <h2>Emitir nueva receta</h2>
+            <p>Formulario que permite registrar una receta asociada a un paciente.</p>
+
+            <label>Paciente</label>
+            <select>
+              <option>Seleccione un paciente...</option>
+              <option>Benjamin Urra · RUT 21.958.928-K</option>
+              <option>Matias Soto· RUT 22.120.297-K</option>
+            </select>
+
+            <label>Medicamento</label>
+            <input type="text" placeholder="Ej: Amoxicilina 500 mg" />
+
+            <label>Dosis / Frecuencia</label>
+            <input type="text" placeholder="1 cápsula cada 8 horas" />
+
+            <label>Duración del tratamiento</label>
+            <input type="text" placeholder="7 días" />
+
+            <label>Indicaciones adicionales</label>
+            <textarea placeholder="Tomar con abundante agua. No suspender antes del tiempo indicado."></textarea>
+
+            <button class="btn" type="button" onclick="simularEmision()">Emitir receta (simulación)</button>
+
+            <div id="medico-msg" class="alert" style="display:none;">
+              <strong>Receta emitida y firmada digitalmente.</strong>
+              ID de receta: <code>RECETA-12345</code><br />
+              Estado: <span class="badge status-emitida">Emitida</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Resumen de recetas recientes</h2>
+            <p>Vista simplificada para la demostración del flujo.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Paciente</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RECETA-12345</td>
+                  <td>Matias Soto</td>
+                  <td>26-11-2025</td>
+                  <td><span class="badge status-emitida">Emitida</span></td>
+                </tr>
+                <tr>
+                  <td>RECETA-12312</td>
+                  <td>Benjamin Urra</td>
+                  <td>25-11-2025</td>
+                  <td><span class="badge status-dispensada">Dispensada</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="hint">En el video de demostración se puede navegar por este listado y abrir una receta específica.</div>
+          </div>
+
+          <div class="card">
+            <h2>Buenas prácticas aplicadas</h2>
+            <div class="chip">Validación de datos</div>
+            <div class="chip">Control de acceso por rol</div>
+            <div class="chip">Gestión de sesiones</div>
+            <p class="hint">Este prototipo ilustra de forma simple cómo se aplicarían prácticas OWASP en la interfaz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO PACIENTE -->
+    <section id="tab-paciente" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="flow-tag">1. Inicio de sesión paciente</div>
+            <h2>Mi cuenta de paciente</h2>
+            <p>El paciente accede a su portal para revisar su historial de recetas.</p>
+
+            <label>RUT o correo</label>
+            <input type="text" placeholder="11.111.111-1 / paciente@correo.cl" />
+
+            <label>Contraseña</label>
+            <input type="password" placeholder="••••••••" />
+
+            <button class="btn" type="button">Ingresar (demo)</button>
+            <p class="hint">En la demo basta con mostrar que el paciente tiene su propio acceso.</p>
+          </div>
+
+          <div class="card">
+            <div class="flow-tag">2. Historial de recetas</div>
+            <h2>Mis recetas</h2>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Médico</th>
+                  <th>Fecha</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RECETA-12345</td>
+                  <td>Dr. Nicolas Soldini</td>
+                  <td>26-11-2025</td>
+                  <td><span class="badge status-emitida">Emitida</span></td>
+                </tr>
+                <tr>
+                  <td>RECETA-12312</td>
+                  <td>Dr. Alexander Torres</td>
+                  <td>25-11-2025</td>
+                  <td><span class="badge status-dispensada">Dispensada</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Detalle de receta seleccionada</h2>
+            <p>Ejemplo de cómo el paciente visualiza los datos y el código para la farmacia.</p>
+            <ul class="timeline">
+              <li><span>Paciente:</span> Matias Soto</li>
+              <li><span>Medicamento:</span> Amoxicilina 500 mg</li>
+              <li><span>Dosis:</span> 1 cápsula cada 8 horas · 7 días</li>
+              <li><span>Médico:</span> Dr. Nicolas Soldini</li>
+              <li><span>Estado actual:</span> <span class="badge status-emitida">Emitida</span></li>
+            </ul>
+
+            <div class="alert">
+              <strong>Código / QR de validación</strong>
+              ID de receta: <code>RECETA-12345</code><br />
+              Este código será solicitado por la farmacia para entregar el medicamento.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO FARMACIA -->
+    <section id="tab-farmacia" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="flow-tag">1. Acceso a módulo de validación</div>
+            <h2>Ingreso farmacia</h2>
+            <p>La farmacia entra al sistema con un usuario autorizado para validar recetas.</p>
+
+            <label>Usuario farmacia</label>
+            <input type="text" placeholder="farmacia_centro_01" />
+
+            <label>Contraseña</label>
+            <input type="password" placeholder="••••••••" />
+
+            <button class="btn" type="button">Entrar al módulo (demo)</button>
+          </div>
+
+          <div class="card">
+            <div class="flow-tag">2. Validación de receta</div>
+            <h2>Validar receta digital</h2>
+            <p>Se ingresa el código entregado por el paciente (o se escanea un QR en la versión completa).</p>
+
+            <label>Código de receta</label>
+            <input id="codigo-receta" type="text" placeholder="Ej: RECETA-12345" />
+
+            <button class="btn" type="button" onclick="validarReceta()">Validar receta</button>
+
+            <div id="farmacia-msg" class="alert" style="display:none;">
+              <strong>Resultado de validación</strong>
+              <span id="farmacia-resultado"></span>
+            </div>
+
+            <p class="hint">En el video se puede mostrar un ejemplo con un código correcto y otro incorrecto.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Registro de dispensación</h2>
+            <p>Al marcar una receta como dispensada, queda trazabilidad para auditorías.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>ID receta</th>
+                  <th>Paciente</th>
+                  <th>Fecha disp.</th>
+                  <th>Farmacia</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>RECETA-12312</td>
+                  <td>Matias Soto</td>
+                  <td>25-11-2025</td>
+                  <td>Farmacia Central · Sede A</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hint">Este historial se puede mencionar al hablar de confiabilidad y trazabilidad.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENIDO ADMIN -->
+    <section id="tab-admin" class="tab-content" style="display:none;">
+      <div class="grid">
+        <div>
+          <div class="card">
+            <div class="flow-tag">Panel de control</div>
+            <h2>Resumen general del sistema</h2>
+            <p>Vista pensada para el rol administrador, que monitorea el uso de la plataforma.</p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Métrica</th>
+                  <th>Valor demo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Total de recetas emitidas (mes actual)</td>
+                  <td>124</td>
+                </tr>
+                <tr>
+                  <td>Recetas dispensadas</td>
+                  <td>97</td>
+                </tr>
+                <tr>
+                  <td>Usuarios médicos activos</td>
+                  <td>18</td>
+                </tr>
+                <tr>
+                  <td>Farmacias conectadas</td>
+                  <td>6</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <h2>Confiabilidad y seguridad (en contexto demo)</h2>
+            <ul class="timeline">
+              <li><span>Control de acceso:</span> separación de perfiles (médico, paciente, farmacia, admin).</li>
+              <li><span>Trazabilidad:</span> registro de emisión y dispensación de cada receta.</li>
+              <li><span>Protección de datos:</span> en un entorno real se utilizaría HTTPS y cifrado de contraseñas.</li>
+            </ul>
+            <p class="hint">Estos puntos puedes vincularlos directamente con el apartado de ética y normativa del informe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Prototipo funcional de alta fidelidad a nivel de interfaz. Lógica y datos simulados para fines académicos.
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
